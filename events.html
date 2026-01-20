@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events & Schedule | Essence of Hope</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
+    <style>
+        .events-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('assets/images/events-banner.jpg') center/cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .calendar-section {
+            padding: 60px 0;
+        }
+        
+        #calendar {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        [data-theme="dark"] #calendar {
+            background: var(--light);
+        }
+        
+        .events-view-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .view-toggle-btn {
+            padding: 10px 25px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        
+        .view-toggle-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .event-card-detailed {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        
+        [data-theme="dark"] .event-card-detailed {
+            background: var(--light);
+        }
+        
+        .event-card-detailed:hover {
+            transform: translateY(-10px);
+        }
+        
+        .event-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .event-date-large {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .event-month {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .event-body {
+            padding: 30px;
+        }
+        
+        .event-time {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .event-location-detailed {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+        
+        .booking-form-section {
+            background: var(--light-gray);
+            padding: 60px 0;
+        }
+        
+        .booking-form {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        [data-theme="dark"] .booking-form {
+            background: var(--light);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        [data-theme="dark"] .form-group label {
+            color: var(--light);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .past-events {
+            padding: 60px 0;
+        }
+        
+        .past-events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .past-event-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        [data-theme="dark"] .past-event-card {
+            background: var(--light);
+        }
+        
+        .past-event-image {
+            height: 150px;
+            overflow: hidden;
+        }
+        
+        .past-event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .past-event-content {
+            padding: 20px;
+        }
+        
+        .past-event-date {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-microphone-alt"></i>
+                <h1>Essence<span>ofHope</span></h1>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-users"></i> About</a></li>
+                <li class="dropdown">
+                    <a href="repertoire.html"><i class="fas fa-music"></i> Music <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="repertoire.html">All Songs</a>
+                        <a href="repertoire.html#gospel">Gospel Songs</a>
+                        <a href="repertoire.html#traditional">Traditional</a>
+                        <a href="repertoire.html#spiritual">Spirituals</a>
+                        <a href="lyrics.html">Lyrics</a>
+                    </div>
+                </li>
+                <li><a href="events.html" class="active"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                <li><a href="gallery.html"><i class="fas fa-photo-video"></i> Gallery</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Overlay -->
+        <div class="search-overlay" id="searchOverlay">
+            <div class="search-container">
+                <input type="text" placeholder="Search songs, events, members..." class="search-input" id="searchInput">
+                <button class="search-close" id="searchClose"><i class="fas fa-times"></i></button>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="events-header">
+        <div class="container">
+            <h1>Upcoming Events</h1>
+            <p>Join us for worship services, concerts, and special gatherings</p>
+            <div class="header-actions">
+                <a href="#booking" class="btn btn-primary">Book Now</a>
+                <a href="#calendar-view" class="btn btn-outline">View Calendar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- View Toggle -->
+    <section class="events-view-toggle">
+        <div class="container">
+            <div class="view-toggle-buttons">
+                <button class="view-toggle-btn active" data-view="calendar">Calendar View</button>
+                <button class="view-toggle-btn" data-view="list">List View</button>
+                <button class="view-toggle-btn" data-view="grid">Grid View</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendar Section -->
+    <section class="calendar-section" id="calendar-view">
+        <div class="container">
+            <div class="section-header">
+                <h2>Event Calendar</h2>
+                <p>Browse our schedule for the coming months</p>
+            </div>
+            <div id="calendar"></div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events Grid -->
+    <section class="upcoming-events-grid">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Events</h2>
+                <p>Highlights of our upcoming engagements</p>
+            </div>
+            
+            <div class="events-grid" id="eventsGrid">
+                <!-- Events will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="booking-form-section" id="booking">
+        <div class="container">
+            <div class="section-header">
+                <h2>Book Essence of Hope</h2>
+                <p>Invite us to your church, event, or special occasion</p>
+            </div>
+            
+            <div class="booking-form">
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="organization">Organization/Church</label>
+                            <input type="text" id="organization" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventType">Event Type *</label>
+                            <select id="eventType" class="form-control" required>
+                                <option value="">Select event type</option>
+                                <option value="church-service">Church Service</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="funeral">Funeral</option>
+                                <option value="concert">Concert</option>
+                                <option value="conference">Conference</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventDate">Preferred Date *</label>
+                            <input type="date" id="eventDate" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="venue">Venue Details *</label>
+                        <textarea id="venue" class="form-control" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Additional Information</label>
+                        <textarea id="message" class="form-control" rows="5" placeholder="Tell us about your event, special requests, or any other details..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Submit Booking Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Past Events -->
+    <section class="past-events">
+        <div class="container">
+            <div class="section-header">
+                <h2>Past Events</h2>
+                <p>Memorable moments from our journey</p>
+            </div>
+                
+                <div class="past-event-card">
+                    <div class="past-event-image">
+                        <img src="assets/images/events/past-2.jpg" alt="GIU launch">
+                    </div>
+                    <div class="past-event-content">
+                        <div class="past-event-date">December 25, 2025</div>
+                        <h4>Gospel in us Album Launch</h4>
+                        <p>Supporting the Events</p>
+                    </div>
+                </div>
+                
+                <div class="past-event-card">
+                    <div class="past-event-image">
+                        <img src="assets/images/events/past-3.jpg" alt="Kakule SDA Church Worship">
+                    </div>
+                    <div class="past-event-content">
+                        <div class="past-event-date">January 17, 2026</div>
+                        <h4>Kakule SDA Church</h4>
+                        <p>Church worship</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-microphone-alt"></i>
+                    <h3>Essence<span>ofHope</span></h3>
+                </div>
+                <p>Giving Hope to the dying world.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="repertoire.html">Music Library</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Our Music</h4>
+                <ul>
+                    <li><a href="repertoire.html#gospel">Gospel Songs</a></li>
+                    <li><a href="repertoire.html#traditional">Traditional Hymns</a></li>
+                    <li><a href="repertoire.html#spiritual">Spirituals</a></li>
+                    <li><a href="lyrics.html">Song Lyrics</a></li>
+                    <li><a href="#">Sheet Music</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Likuni, Lilongwe</p>
+                    <p><i class="fas fa-phone"></i> +265 999 22 77 48</p>
+                    <p><i class="fas fa-envelope"></i> contact@essenceofhope.com</p>
+                    <p><i class="fas fa-clock"></i> Available for worship services</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> Essence of Hope. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Copyright</a>
+                <a href="#booking">Booking Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- FullCalendar Library -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize calendar
+            const calendarEl = document.getElementById('calendar');
+            if (calendarEl) {
+                const calendar = new FullCalendar.Calendar(calendarEl, {
+                    initialView: 'dayGridMonth',
+                    headerToolbar: {
+                        left: 'prev,next today',
+                        center: 'title',
+                        right: 'dayGridMonth,timeGridWeek,listMonth'
+                    },
+                    events: [
+                        {
+                            title: 'Sunday Worship Service',
+                            start: new Date().toISOString().split('T')[0],
+                            end: new Date().toISOString().split('T')[0],
+                            color: '#4361ee'
+                        },
+                        {
+                            title: 'Gospel Concert',
+                            start: '2024-03-22',
+                            end: '2024-03-22',
+                            color: '#7209b7'
+                        },
+                        {
+                            title: 'Youth Revival',
+                            start: '2024-03-29',
+                            end: '2024-03-29',
+                            color: '#4cc9f0'
+                        }
+                    ]
+                });
+                calendar.render();
+            }
+            
+            // Load events grid
+            const events = window.EssenceOfHope?.config?.events || [];
+            const eventsGrid = document.getElementById('eventsGrid');
+            
+            if (eventsGrid) {
+                const html = events.map(event => `
+                    <div class="event-card-detailed">
+                        <div class="event-header">
+                            <div class="event-date-large">${new Date(event.date).getDate()}</div>
+                            <div class="event-month">${new Date(event.date).toLocaleString('default', { month: 'short' })}</div>
+                        </div>
+                        <div class="event-body">
+                            <h4>${event.title}</h4>
+                            <div class="event-time">
+                                <i class="fas fa-clock"></i> ${event.time}
+                            </div>
+                            <div class="event-location-detailed">
+                                <i class="fas fa-map-marker-alt"></i> ${event.location}
+                            </div>
+                            <p>${event.description}</p>
+                            <a href="#booking" class="btn btn-primary">Book This Event</a>
+                        </div>
+                    </div>
+                `).join('');
+                
+                eventsGrid.innerHTML = html;
+            }
+            
+            // View toggle functionality
+            document.querySelectorAll('.view-toggle-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.view-toggle-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const view = this.dataset.view;
+                    // Implementation for switching views would go here
+                });
+            });
+            
+            // Booking form submission
+            const bookingForm = document.getElementById('bookingForm');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your booking request! We will contact you shortly.');
+                    this.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

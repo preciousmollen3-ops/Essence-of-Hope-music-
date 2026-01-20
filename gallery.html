@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery | Essence of Hope</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@2.4.0/css/lightgallery-bundle.min.css">
+    <style>
+        .gallery-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('assets/images/gallery-banner.jpg') center/cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .gallery-filters {
+            padding: 40px 0;
+            background: var(--light-gray);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay-content {
+            text-align: center;
+            color: white;
+        }
+        
+        .video-gallery {
+            padding: 60px 0;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .video-item {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        [data-theme="dark"] .video-item {
+            background: var(--light);
+        }
+        
+        .video-thumbnail {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .play-button i {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .video-info {
+            padding: 20px;
+        }
+        
+        .video-date {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .behind-scenes {
+            padding: 60px 0;
+            background: var(--light-gray);
+        }
+        
+        .album-covers {
+            padding: 60px 0;
+        }
+        
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .album-item {
+            text-align: center;
+        }
+        
+        .album-cover {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 auto 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .album-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            margin: 2% auto;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: auto;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-microphone-alt"></i>
+                <h1>Essence<span>ofHope</span></h1>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-users"></i> About</a></li>
+                <li class="dropdown">
+                    <a href="repertoire.html"><i class="fas fa-music"></i> Music <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="repertoire.html">All Songs</a>
+                        <a href="repertoire.html#gospel">Gospel Songs</a>
+                        <a href="repertoire.html#traditional">Traditional</a>
+                        <a href="repertoire.html#spiritual">Spirituals</a>
+                        <a href="lyrics.html">Lyrics</a>
+                    </div>
+                </li>
+                <li><a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                <li><a href="gallery.html" class="active"><i class="fas fa-photo-video"></i> Gallery</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Overlay -->
+        <div class="search-overlay" id="searchOverlay">
+            <div class="search-container">
+                <input type="text" placeholder="Search songs, events, members..." class="search-input" id="searchInput">
+                <button class="search-close" id="searchClose"><i class="fas fa-times"></i></button>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="gallery-header">
+        <div class="container">
+            <h1>Photo & Video Gallery</h1>
+            <p>Capturing moments of worship, fellowship, and musical journey</p>
+        </div>
+    </section>
+
+    <!-- Gallery Filters -->
+    <section class="gallery-filters">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Photos</button>
+                <button class="filter-btn" data-filter="performances">Performances</button>
+                <button class="filter-btn" data-filter="studio">Studio Sessions</button>
+                <button class="filter-btn" data-filter="behind-scenes">Behind the Scenes</button>
+                <button class="filter-btn" data-filter="events">Special Events</button>
+                <button class="filter-btn" data-filter="members">Member Photos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Gallery -->
+    <section class="main-gallery">
+        <div class="container">
+            <div class="gallery-grid" id="photoGallery">
+                <!-- Gallery items will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Gallery -->
+    <section class="video-gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>Video Highlights</h2>
+                <p>Watch our performances and behind-the-scenes moments</p>
+            </div>
+            
+            <div class="video-grid">
+                <div class="video-item">
+                    <div class="video-thumbnail">
+                        <img src="assets/images/videos/thumb-1.jpg" alt="Live Performance">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-date">March 2024</div>
+                        <h4>Sunday Worship Live</h4>
+                        <p>Full worship service recording at Faith Cathedral</p>
+                        <div class="video-duration">45:22</div>
+                    </div>
+                </div>
+                
+                <div class="video-item">
+                    <div class="video-thumbnail">
+                        <img src="assets/images/videos/thumb-2.jpg" alt="Studio Session">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-date">February 2024</div>
+                        <h4>Studio Recording Session</h4>
+                        <p>Behind the scenes of our latest recording</p>
+                        <div class="video-duration">15:30</div>
+                    </div>
+                </div>
+                
+                <div class="video-item">
+                    <div class="video-thumbnail">
+                        <img src="assets/images/videos/thumb-3.jpg" alt="Interview">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-date">January 2024</div>
+                        <h4>Group Interview</h4>
+                        <p>Sharing our journey and inspiration</p>
+                        <div class="video-duration">22:15</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-cta">
+                <a href="https://www.youtube.com/results?search_query=essence+of+hope" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-youtube"></i> Visit Our YouTube Channel
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Behind the Scenes -->
+    <section class="behind-scenes">
+        <div class="container">
+            <div class="section-header">
+                <h2>Behind the Scenes</h2>
+                <p>Get to know the people and process behind the music</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/images/behind/studio-1.jpg" alt="Studio Recording">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-content">
+                            <h4>Studio Session</h4>
+                            <p>Recording vocals for new album</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="assets/images/behind/rehearsal-1.jpg" alt="Group Rehearsal">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-content">
+                            <h4>Rehearsal Time</h4>
+                            <p>Perfecting harmonies together</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="assets/images/behind/backstage-1.jpg" alt="Backstage">
+                    <div class="gallery-overlay">
+                        <div class="gallery-overlay-content">
+                            <h4>Backstage Moments</h4>
+                            <p>Prayer before performance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Album Covers -->
+    <section class="album-covers">
+        <div class="container">
+            <div class="section-header">
+                <h2>Album Artwork</h2>
+                <p>The visual stories behind our music</p>
+            </div>
+            <div class="album-grid"></div>
+                
+                <div class="album-item">
+                    <div class="album-cover">
+                        <img src="assets/images/albums/album-3.jpg" alt="Namondwe Album">
+                    </div>
+                    <h4>Harmony in Worship</h4>
+                    <p>Studio Album • 2023</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Modal -->
+    <div id="photoModal" class="modal">
+        <span class="modal-close">&times;</span>
+        <div class="modal-content">
+            <img class="modal-image" id="modalImage">
+            <div class="modal-caption" id="modalCaption"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-microphone-alt"></i>
+                    <h3>Essence<span>ofHope</span></h3>
+                </div>
+                <p>Giving Hope to the dying world.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="repertoire.html">Music Library</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Our Music</h4>
+                <ul>
+                    <li><a href="repertoire.html#gospel">Gospel Songs</a></li>
+                    <li><a href="repertoire.html#traditional">Traditional Hymns</a></li>
+                    <li><a href="repertoire.html#spiritual">Spirituals</a></li>
+                    <li><a href="lyrics.html">Song Lyrics</a></li>
+                    <li><a href="#">Sheet Music</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Likuni, Lilongwe</p>
+                    <p><i class="fas fa-phone"></i> +265 999 22 77 48</p>
+                    <p><i class="fas fa-envelope"></i> contact@essenceofhope.com</p>
+                    <p><i class="fas fa-clock"></i> Available for worship services</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> Essence of Hope. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Copyright</a>
+                <a href="contact.html#booking">Booking Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- LightGallery -->
+    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.4.0/lightgallery.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.4.0/plugins/thumbnail/lg-thumbnail.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.4.0/plugins/zoom/lg-zoom.umd.min.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sample gallery data
+            const galleryItems = [
+                { id: 1, category: 'performances', src: 'assets/images/gallery/performance-1.jpg', title: 'Sunday Service', desc: 'Live performance at Faith Cathedral' },
+                { id: 2, category: 'performances', src: 'assets/images/gallery/performance-2.jpg', title: 'Concert Night', desc: 'National Gospel Festival stage' },
+                { id: 3, category: 'studio', src: 'assets/images/gallery/studio-1.jpg', title: 'Recording Session', desc: 'Studio work on new album' },
+                { id: 4, category: 'studio', src: 'assets/images/gallery/studio-2.jpg', title: 'Vocal Recording', desc: 'Soprano section recording' },
+                { id: 5, category: 'behind-scenes', src: 'assets/images/gallery/behind-1.jpg', title: 'Group Rehearsal', desc: 'Practice session before show' },
+                { id: 6, category: 'behind-scenes', src: 'assets/images/gallery/behind-2.jpg', title: 'Backstage Prayer', desc: 'Moments before performance' },
+                { id: 7, category: 'events', src: 'assets/images/gallery/event-1.jpg', title: 'Christmas Service', desc: 'Special holiday performance' },
+                { id: 8, category: 'events', src: 'assets/images/gallery/event-2.jpg', title: 'Wedding Performance', desc: 'Music for special occasion' },
+                { id: 9, category: 'members', src: 'assets/images/gallery/member-1.jpg', title: 'Sarah Solo', desc: 'Lead soprano feature' },
+                { id: 10, category: 'members', src: 'assets/images/gallery/member-2.jpg', title: 'Group Harmony', desc: 'All members together' },
+            ];
+            
+            // Load gallery
+            const galleryGrid = document.getElementById('photoGallery');
+            if (galleryGrid) {
+                galleryGrid.innerHTML = galleryItems.map(item => `
+                    <div class="gallery-item" data-category="${item.category}" data-src="${item.src}">
+                        <img src="${item.src}" alt="${item.title}">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-content">
+                                <h4>${item.title}</h4>
+                                <p>${item.desc}</p>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Initialize lightgallery
+                lightGallery(galleryGrid, {
+                    selector: '.gallery-item',
+                    download: false,
+                    counter: false
+                });
+            }
+            
+            // Filter functionality
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active button
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.dataset.filter;
+                    filterGallery(filter);
+                });
+            });
+            
+            function filterGallery(filter) {
+                const items = document.querySelectorAll('.gallery-item');
+                items.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Video play buttons
+            document.querySelectorAll('.play-button').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const videoItem = this.closest('.video-item');
+                    const title = videoItem.querySelector('h4').textContent;
+                    alert(`Playing: ${title}\n\nNote: In a real implementation, this would open a video player or YouTube link.`);
+                });
+            });
+            
+            // Modal functionality
+            const modal = document.getElementById('photoModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            const modalClose = document.querySelector('.modal-close');
+            
+            // Close modal
+            modalClose.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // Open modal on gallery item click (fallback if lightgallery fails)
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const imgSrc = this.querySelector('img').src;
+                    const title = this.querySelector('h4')?.textContent || '';
+                    const desc = this.querySelector('p')?.textContent || '';
+                    
+                    modalImg.src = imgSrc;
+                    modalCaption.innerHTML = `<h3>${title}</h3><p>${desc}</p>`;
+                    modal.style.display = 'block';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

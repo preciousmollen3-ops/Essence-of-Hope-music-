@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Song Lyrics | Essence of Hope</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .lyrics-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('assets/images/lyrics-banner.jpg') center/cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .lyrics-search {
+            padding: 40px 0;
+            background: var(--light-gray);
+        }
+        
+        .search-box-large {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-box-large input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid var(--primary);
+            border-radius: 30px;
+            font-size: 1.1rem;
+            background: white;
+        }
+        
+        .search-box-large button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .lyrics-categories {
+            padding: 40px 0;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .category-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        [data-theme="dark"] .category-card {
+            background: var(--light);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .lyrics-list {
+            padding: 60px 0;
+        }
+        
+        .lyrics-alphabet {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+        
+        .alphabet-letter {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-gray);
+            border-radius: 50%;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .alphabet-letter.active,
+        .alphabet-letter:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .songs-by-letter {
+            margin-bottom: 60px;
+        }
+        
+        .letter-section {
+            margin-bottom: 40px;
+        }
+        
+        .letter-header {
+            font-size: 2rem;
+            color: var(--primary);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .songs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .song-lyric-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        [data-theme="dark"] .song-lyric-card {
+            background: var(--light);
+        }
+        
+        .song-lyric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .song-title-large {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        [data-theme="dark"] .song-title-large {
+            color: var(--light);
+        }
+        
+        .song-meta-large {
+            display: flex;
+            gap: 15px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .song-preview {
+            color: var(--gray);
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            max-height: 100px;
+            overflow: hidden;
+        }
+        
+        .view-lyrics-btn {
+            color: var(--primary);
+            background: none;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .lyrics-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .lyrics-modal-content {
+            background: var(--white);
+            max-width: 800px;
+            margin: 50px auto;
+            border-radius: 15px;
+            padding: 40px;
+            position: relative;
+        }
+        
+        [data-theme="dark"] .lyrics-modal-content {
+            background: var(--light);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        [data-theme="dark"] .modal-close {
+            color: var(--light);
+        }
+        
+        .lyrics-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            white-space: pre-line;
+        }
+        
+        .verse {
+            margin-bottom: 30px;
+        }
+        
+        .verse-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .chords-section {
+            background: var(--light-gray);
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        
+        .chords-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .chord-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        [data-theme="dark"] .chord-card {
+            background: var(--light);
+        }
+        
+        .chord-diagram {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .print-section {
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .print-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        @media print {
+            .navbar, .footer, .back-to-top {
+                display: none !important;
+            }
+            
+            .lyrics-modal-content {
+                box-shadow: none !important;
+                margin: 0 !important;
+                padding: 20px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-dove"></i>
+                <h1>Essence<span>ofHope</span></h1>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-users"></i> About</a></li>
+                <li class="dropdown">
+                    <a href="repertoire.html"><i class="fas fa-music"></i> Music <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="repertoire.html">All Songs</a>
+                        <a href="repertoire.html#gospel">Gospel Songs</a>
+                        <a href="repertoire.html#traditional">Traditional</a>
+                        <a href="repertoire.html#spiritual">Spirituals</a>
+                        <a href="lyrics.html" class="active">Lyrics</a>
+                    </div>
+                </li>
+                <li><a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                <li><a href="gallery.html"><i class="fas fa-photo-video"></i> Gallery</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Overlay -->
+        <div class="search-overlay" id="searchOverlay">
+            <div class="search-container">
+                <input type="text" placeholder="Search songs, events, members..." class="search-input" id="searchInput">
+                <button class="search-close" id="searchClose"><i class="fas fa-times"></i></button>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="lyrics-header">
+        <div class="container">
+            <h1>Song Lyrics</h1>
+            <p>Complete lyrics for all our worship songs. Perfect for personal devotion or group singing.</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="lyrics-search">
+        <div class="container">
+            <div class="search-box-large">
+                <input type="text" id="lyricsSearch" placeholder="Search for song lyrics...">
+                <button type="button" id="searchLyricsBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="lyrics-categories">
+        <div class="container">
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-church"></i>
+                    </div>
+                    <h3>Gospel Songs</h3>
+                    <p>8 songs</p>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-hands-praying"></i>
+                    </div>
+                    <h3>Traditional Hymns</h3>
+                    <p>4 songs</p>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Spirituals</h3>
+                    <p>6 songs</p>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Chichewa Songs</h3>
+                    <p>7 songs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lyrics List -->
+    <section class="lyrics-list">
+        <div class="container">
+            <div class="lyrics-alphabet" id="alphabetNav">
+                <!-- Alphabet letters will be generated by JavaScript -->
+            </div>
+            
+            <div class="songs-by-letter" id="songsByLetter">
+                <!-- Songs grouped by letter will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Chords Section -->
+    <section class="chords-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Guitar Chords</h2>
+                <p>Common chords used in our songs</p>
+            </div>
+            
+            <div class="chords-grid">
+                <div class="chord-card">
+                    <div class="chord-diagram">G</div>
+                    <h4>G Major</h4>
+                    <p>Most common chord</p>
+                </div>
+                
+                <div class="chord-card">
+                    <div class="chord-diagram">C</div>
+                    <h4>C Major</h4>
+                    <p>Frequently used</p>
+                </div>
+                
+                <div class="chord-card">
+                    <div class="chord-diagram">D</div>
+                    <h4>D Major</h4>
+                    <p>Resolution chord</p>
+                </div>
+                
+                <div class="chord-card">
+                    <div class="chord-diagram">Am</div>
+                    <h4>A Minor</h4>
+                    <p>Emotional passages</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Print Section -->
+    <section class="print-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Print & Share</h2>
+                <p>Download or print lyrics for your worship service</p>
+            </div>
+            
+            <div class="print-options">
+                <button class="btn btn-primary" onclick="window.print()">
+                    <i class="fas fa-print"></i> Print All Lyrics
+                </button>
+                <button class="btn btn-secondary" id="downloadLyrics">
+                    <i class="fas fa-download"></i> Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lyrics Modal -->
+    <div class="lyrics-modal" id="lyricsModal">
+        <div class="lyrics-modal-content">
+            <button class="modal-close" id="lyricsModalClose">&times;</button>
+            <div id="lyricsModalContent">
+                <!-- Lyrics content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-dove"></i>
+                    <h3>Essence<span>ofHope</span></h3>
+                </div>
+                <p>Uplifting souls through harmonious worship since 2015. Where faith meets melody.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-spotify"></i></a>
+                    <a href="#"><i class="fab fa-apple-music"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="repertoire.html">Music Library</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Our Music</h4>
+                <ul>
+                    <li><a href="repertoire.html#gospel">Gospel Songs</a></li>
+                    <li><a href="repertoire.html#traditional">Traditional Hymns</a></li>
+                    <li><a href="repertoire.html#spiritual">Spirituals</a></li>
+                    <li><a href="lyrics.html">Song Lyrics</a></li>
+                    <li><a href="#">Worship Resources</a></li>
+                    <li><a href="#">Sheet Music</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Faith Avenue, Hope City</p>
+                    <p><i class="fas fa-phone"></i> +265 888 123 456</p>
+                    <p><i class="fas fa-envelope"></i> contact@essenceofhope.com</p>
+                    <p><i class="fas fa-clock"></i> Available for worship services</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> Essence of Hope. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Copyright</a>
+                <a href="contact.html#booking">Booking Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="scripts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sample lyrics data
+            const songs = window.EssenceOfHope?.config?.songs || [];
+            
+            // Sample lyrics content (in real implementation, this would come from a database)
+            const lyricsData = {
+                1: {
+                    title: "Andiuza za Mzindawo",
+                    language: "Chichewa",
+                    verses: [
+                        {
+                            title: "Verse 1",
+                            lines: [
+                                "Andiuza za mzindawo",
+                                "Mnyumba ya Atate",
+                                "Kumwamba konse konse",
+                                "Kuli ulemerero"
+                            ]
+                        },
+                        {
+                            title: "Chorus",
+                            lines: [
+                                "Andiuza, andiuza",
+                                "Za mzinda wokongola",
+                                "Womwe Yesu adakonza",
+                                "Kwa anthu onse a Mulungu"
+                            ]
+                        }
+                    ]
+                },
+                5: {
+                    title: "King Jesus",
+                    language: "English",
+                    verses: [
+                        {
+                            title: "Verse 1",
+                            lines: [
+                                "King Jesus is His name",
+                                "He reigns forevermore",
+                                "His love will never change",
+                                "His mercies ever sure"
+                            ]
+                        },
+                        {
+                            title: "Chorus",
+                            lines: [
+                                "King Jesus, King Jesus",
+                                "All hail the risen King",
+                                "To Him our voices raise",
+                                "Eternal praises sing"
+                            ]
+                        }
+                    ]
+                }
+            };
+            
+            // Generate alphabet navigation
+            const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+            const alphabetNav = document.getElementById('alphabetNav');
+            if (alphabetNav) {
+                alphabetNav.innerHTML = alphabet.map(letter => `
+                    <div class="alphabet-letter" data-letter="${letter}">${letter}</div>
+                `).join('');
+                
+                // Add click listeners
+                document.querySelectorAll('.alphabet-letter').forEach(letter => {
+                    letter.addEventListener('click', function() {
+                        const selectedLetter = this.dataset.letter;
+                        filterSongsByLetter(selectedLetter);
+                        
+                        // Update active letter
+                        document.querySelectorAll('.alphabet-letter').forEach(l => l.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Scroll to section
+                        document.getElementById(`letter-${selectedLetter}`)?.scrollIntoView({ behavior: 'smooth' });
+                    });
+                });
+            }
+            
+            // Group songs by first letter
+            function groupSongsByLetter() {
+                const grouped = {};
+                
+                songs.forEach(song => {
+                    const firstLetter = song.title.charAt(0).toUpperCase();
+                    if (!grouped[firstLetter]) {
+                        grouped[firstLetter] = [];
+                    }
+                    grouped[firstLetter].push(song);
+                });
+                
+                return grouped;
+            }
+            
+            // Display songs grouped by letter
+            function displaySongsByLetter() {
+                const groupedSongs = groupSongsByLetter();
+                const container = document.getElementById('songsByLetter');
+                
+                if (!container) return;
+                
+                let html = '';
+                
+                // Sort letters alphabetically
+                const sortedLetters = Object.keys(groupedSongs).sort();
+                
+                sortedLetters.forEach(letter => {
+                    html += `
+                        <div class="letter-section" id="letter-${letter}">
+                            <h2 class="letter-header">${letter}</h2>
+                            <div class="songs-grid">
+                                ${groupedSongs[letter].map(song => `
+                                    <div class="song-lyric-card" data-song-id="${song.id}">
+                                        <h3 class="song-title-large">${song.title}</h3>
+                                        <div class="song-meta-large">
+                                            <span><i class="fas fa-music"></i> ${song.genre}</span>
+                                            <span><i class="fas fa-language"></i> ${song.language}</span>
+                                        </div>
+                                        <div class="song-preview">
+                                            ${getLyricsPreview(song.id) || "Click to view full lyrics..."}
+                                        </div>
+                                        <button class="view-lyrics-btn" data-song-id="${song.id}">
+                                            <i class="fas fa-scroll"></i> View Full Lyrics
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+                
+                // Add click listeners to view lyrics buttons
+                document.querySelectorAll('.view-lyrics-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const songId = parseInt(this.dataset.songId);
+                        showLyricsModal(songId);
+                    });
+                });
+            }
+            
+            // Get lyrics preview
+            function getLyricsPreview(songId) {
+                const lyrics = lyricsData[songId];
+                if (!lyrics || !lyrics.verses || lyrics.verses.length === 0) return null;
+                
+                // Get first few lines from first verse
+                const firstVerse = lyrics.verses[0];
+                return firstVerse.lines.slice(0, 2).join('\n');
+            }
+            
+            // Show lyrics modal
+            function showLyricsModal(songId) {
+                const song = songs.find(s => s.id === songId);
+                const lyrics = lyricsData[songId];
+                
+                if (!song || !lyrics) {
+                    alert('Lyrics not available for this song yet.');
+                    return;
+                }
+                
+                const modal = document.getElementById('lyricsModal');
+                const modalContent = document.getElementById('lyricsModalContent');
+                
+                // Build lyrics HTML
+                let lyricsHtml = `
+                    <h2>${song.title}</h2>
+                    <div class="song-info">
+                        <p><strong>Genre:</strong> ${song.genre} | <strong>Language:</strong> ${song.language}</p>
+                    </div>
+                    <div class="lyrics-content">
+                `;
+                
+                lyrics.verses.forEach(verse => {
+                    lyricsHtml += `
+                        <div class="verse">
+                            <div class="verse-title">${verse.title}</div>
+                            ${verse.lines.map(line => `<p>${line}</p>`).join('')}
+                        </div>
+                    `;
+                });
+                
+                lyricsHtml += '</div>';
+                
+                modalContent.innerHTML = lyricsHtml;
+                modal.style.display = 'block';
+            }
+            
+            // Close lyrics modal
+            const lyricsModal = document.getElementById('lyricsModal');
+            const lyricsModalClose = document.getElementById('lyricsModalClose');
+            
+            if (lyricsModalClose) {
+                lyricsModalClose.addEventListener('click', () => {
+                    lyricsModal.style.display = 'none';
+                });
+            }
+            
+            lyricsModal.addEventListener('click', (e) => {
+                if (e.target === lyricsModal) {
+                    lyricsModal.style.display = 'none';
+                }
+            });
+            
+            // Search functionality
+            const lyricsSearch = document.getElementById('lyricsSearch');
+            const searchLyricsBtn = document.getElementById('searchLyricsBtn');
+            
+            function searchLyrics(query) {
+                const filteredSongs = songs.filter(song => 
+                    song.title.toLowerCase().includes(query.toLowerCase()) ||
+                    song.genre.toLowerCase().includes(query.toLowerCase()) ||
+                    song.language.toLowerCase().includes(query.toLowerCase())
+                );
+                
+                // Hide all sections
+                document.querySelectorAll('.letter-section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show only matching songs
+                filteredSongs.forEach(song => {
+                    const firstLetter = song.title.charAt(0).toUpperCase();
+                    const section = document.getElementById(`letter-${firstLetter}`);
+                    if (section) {
+                        section.style.display = 'block';
+                    }
+                });
+                
+                // Scroll to first result
+                if (filteredSongs.length > 0) {
+                    const firstLetter = filteredSongs[0].title.charAt(0).toUpperCase();
+                    document.getElementById(`letter-${firstLetter}`)?.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+            
+            if (searchLyricsBtn) {
+                searchLyricsBtn.addEventListener('click', () => {
+                    searchLyrics(lyricsSearch.value);
+                });
+            }
+            
+            if (lyricsSearch) {
+                lyricsSearch.addEventListener('keyup', (e) => {
+                    if (e.key === 'Enter') {
+                        searchLyrics(lyricsSearch.value);
+                    }
+                });
+            }
+            
+            // Download PDF functionality (placeholder)
+            const downloadLyricsBtn = document.getElementById('downloadLyrics');
+            if (downloadLyricsBtn) {
+                downloadLyricsBtn.addEventListener('click', () => {
+                    alert('In a real implementation, this would generate and download a PDF with all lyrics.');
+                });
+            }
+            
+            // Initialize
+            displaySongsByLetter();
+        });
+    </script>
+</body>
+</html>

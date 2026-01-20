@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Essence of Hope</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation (Same as index.html) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-microphone-alt"></i>
+                <h1>Essence<span>ofHope</span></h1>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html" class="active"><i class="fas fa-users"></i> About</a></li>
+                <li class="dropdown">
+                    <a href="repertoire.html"><i class="fas fa-music"></i> Music <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="repertoire.html">All Songs</a>
+                        <a href="repertoire.html#gospel">Gospel Songs</a>
+                        <a href="repertoire.html#traditional">Traditional</a>
+                        <a href="repertoire.html#spiritual">Spirituals</a>
+                        <a href="lyrics.html">Lyrics</a>
+                    </div>
+                </li>
+                <li><a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                <li><a href="gallery.html"><i class="fas fa-photo-video"></i> Gallery</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Overlay -->
+        <div class="search-overlay" id="searchOverlay">
+            <div class="search-container">
+                <input type="text" placeholder="Search songs, events, members..." class="search-input" id="searchInput">
+                <button class="search-close" id="searchClose"><i class="fas fa-times"></i></button>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>About Essence of Hope</h1>
+            <p>Our journey of faith through harmonious worship</p>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="our-story">
+        <div class="container">
+            <div class="story-content">
+                <div class="story-text">
+                    <h2>Our Humble Beginning</h2>
+                    <p>Essence of Hope began in 2015 as a small group of friends who shared a passion for gospel music and worship. What started as weekend  sessions in a local church basement has grown into a dedicated ministry touching hearts across the region.</p>
+                    <p>Our mission is simple: to spread the message of hope and faith through the universal language of music. We believe that every note sung in worship has the power to uplift, heal, and bring people closer to God.</p>
+                </div>
+                <div class="story-image">
+                    <img src="assets/images/about/group-photo-1.jpg" alt="Early days of Essence of Hope">
+                    <div class="image-caption">Our first performance, 2015</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="mission-vision">
+        <div class="container">
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-cross"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>Our mission is to Give hope to this dying world.</p>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>To become a beacon of hope and musical excellence, reaching diverse audiences with messages of faith, love, and redemption.</p>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Our Values</h3>
+                    <p>Faith, Integrity, Excellence, Community, and Worship guide every note we sing and every life we touch.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Members -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Family</h2>
+                <p>The faithful voices behind the harmony</p>
+            </div>
+
+            <div class="team-grid" id="teamGrid">
+                <!-- Members will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Timeline -->
+    <section class="timeline-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Journey</h2>
+                <p>Milestones of faith and music</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2015</div>
+                    <div class="timeline-content">
+                        <h4>The Beginning</h4>
+                        <p>Formed as a small worship group with 4 members</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2017</div>
+                    <div class="timeline-content">
+                        <h4>First Recording</h4>
+                        <p>Recorded our first studio demo "Songs of Hope"</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2019</div>
+                    <div class="timeline-content">
+                        <h4>Album Release</h4>
+                        <p>Released debut album "Essence of Hope" with 8 original tracks</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2021</div>
+                    <div class="timeline-content">
+                        <h4>National Recognition</h4>
+                        <p>Featured at National Gospel Music Festival</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2023</div>
+                    <div class="timeline-content">
+                        <h4>Digital Expansion</h4>
+                        <p>Launched streaming on all major platforms</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="about-testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What People Say</h2>
+                <p>Testimonials from churches and audiences</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p class="testimonial-text">"Essence of Hope............................."</p>
+                    <div class="testimonial-author">
+                        <h5>Pastor DJR Matekenya</h5>
+                        <p>Seventh Day Adventist Church</p>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p class="testimonial-text">"Their harmonies are heavenly. Each performance is a spiritual experience that touches the soul."</p>
+                    <div class="testimonial-author">
+                        <h5>name surname</h5>
+                        <p>Event Coordinator</p>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p class="testimonial-text">"Professional, punctual, and profoundly spiritual. Essence of Hope exceeded all expectations."</p>
+                    <div class="testimonial-author">
+                        <h5>Name of the author</h5>
+                        <p>Conference Organizer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="about-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Join Us in Worship</h2>
+                <p>Whether you need music for your church service, special event, or spiritual gathering, we'd love to share our gift with you.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary">Book Now</a>
+                    <a href="events.html" class="btn btn-outline">View Events</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-microphone-alt"></i>
+                    <h3>Essence<span>ofHope</span></h3>
+                </div>
+                <p>Giving hope to the dying world.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="repertoire.html">Music Library</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Our Music</h4>
+                <ul>
+                    <li><a href="repertoire.html#gospel">Gospel Songs</a></li>
+                    <li><a href="repertoire.html#traditional">Traditional Hymns</a></li>
+                    <li><a href="repertoire.html#spiritual">Spirituals</a></li>
+                    <li><a href="lyrics.html">Song Lyrics</a></li>
+                    <li><a href="#">Sheet Music</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Likuni, Lilongwe</p>
+                    <p><i class="fas fa-phone"></i> +265 999 22 77 48</p>
+                    <p><i class="fas fa-envelope"></i> contact@essenceofhope.com</p>
+                    <p><i class="fas fa-clock"></i> Available for worship services</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> Essence of Hope. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Copyright</a>
+                <a href="contact.html#booking">Booking Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="scripts.js"></script>
+    <script>
+        // Initialize about page specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load team members
+            const teamGrid = document.getElementById('teamGrid');
+            if (teamGrid) {
+                const members = window.EssenceOfHope?.config?.members || [];
+                const html = members.map(member => `
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <img src="${member.image}" alt="${member.name}">
+                            <div class="member-overlay">
+                                <div class="member-social">
+                                    <a href="#"><i class="fab fa-facebook"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                    <a href="#"><i class="fab fa-twitter"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h4>${member.name}</h4>
+                            <p class="member-role">${member.role}</p>
+                            <p class="member-bio">${member.bio}</p>
+                            <div class="member-skills">
+                                <span class="skill-tag">${member.role.split(' ')[0]}</span>
+                                <span class="skill-tag">Gospel</span>
+                                <span class="skill-tag">Worship</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                teamGrid.innerHTML = html;
+            }
+        });
+    </script>
+</body>
+</html>

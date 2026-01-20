@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store | Essence of Hope</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .store-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('assets/images/store-banner.jpg') center/cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .store-categories {
+            padding: 40px 0;
+            background: var(--light-gray);
+        }
+        
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .category-tab {
+            padding: 12px 30px;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        
+        .category-tab.active,
+        .category-tab:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .products-grid {
+            padding: 60px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        
+        [data-theme="dark"] .product-card {
+            background: var(--light);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .product-content {
+            padding: 25px;
+        }
+        
+        .product-category {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        [data-theme="dark"] .product-title {
+            color: var(--light);
+        }
+        
+        .product-description {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .add-to-cart {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .add-to-cart:hover {
+            background: var(--secondary);
+        }
+        
+        .wishlist-btn {
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .wishlist-btn:hover {
+            color: var(--accent);
+        }
+        
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100%;
+            background: var(--white);
+            box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+            z-index: 1001;
+            transition: right 0.3s ease;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        [data-theme="dark"] .cart-sidebar {
+            background: var(--light);
+        }
+        
+        .cart-sidebar.active {
+            right: 0;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .cart-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        [data-theme="dark"] .cart-close {
+            color: var(--light);
+        }
+        
+        .cart-items {
+            margin-bottom: 30px;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        [data-theme="dark"] .cart-item-title {
+            color: var(--light);
+        }
+        
+        .cart-item-price {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid var(--light-gray);
+            background: none;
+            cursor: pointer;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--dark);
+        }
+        
+        [data-theme="dark"] .cart-total {
+            color: var(--light);
+        }
+        
+        .cart-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .checkout-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .continue-shopping {
+            background: none;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 15px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .music-downloads {
+            padding: 60px 0;
+            background: var(--light-gray);
+        }
+        
+        .downloads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .download-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        [data-theme="dark"] .download-card {
+            background: var(--light);
+        }
+        
+        .download-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .download-format {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .format-btn {
+            padding: 8px 20px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .format-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .cart-icon-badge {
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation with Cart Icon -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-dove"></i>
+                <h1>Essence<span>ofHope</span></h1>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-users"></i> About</a></li>
+                <li class="dropdown">
+                    <a href="repertoire.html"><i class="fas fa-music"></i> Music <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="repertoire.html">All Songs</a>
+                        <a href="repertoire.html#gospel">Gospel Songs</a>
+                        <a href="repertoire.html#traditional">Traditional</a>
+                        <a href="repertoire.html#spiritual">Spirituals</a>
+                        <a href="lyrics.html">Lyrics</a>
+                    </div>
+                </li>
+                <li><a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                <li><a href="gallery.html"><i class="fas fa-photo-video"></i> Gallery</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li><a href="store.html" class="active"><i class="fas fa-shopping-cart"></i> Store</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="cart-icon-badge" id="cartToggle">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Overlay -->
+        <div class="search-overlay" id="searchOverlay">
+            <div class="search-container">
+                <input type="text" placeholder="Search songs, events, members..." class="search-input" id="searchInput">
+                <button class="search-close" id="searchClose"><i class="fas fa-times"></i></button>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" id="cartClose">&times;</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded here -->
+        </div>
+        
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">$0.00</span>
+        </div>
+        
+        <div class="cart-actions">
+            <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+            <button class="continue-shopping" id="continueShopping">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="store-header">
+        <div class="container">
+            <h1>Essence of Hope Store</h1>
+            <p>Official merchandise, music downloads, and worship resources</p>
+        </div>
+    </section>
+
+    <!-- Store Categories -->
+    <section class="store-categories">
+        <div class="container">
+            <div class="category-tabs" id="categoryTabs">
+                <button class="category-tab active" data-category="all">All Products</button>
+                <button class="category-tab" data-category="music">Music</button>
+                <button class="category-tab" data-category="merchandise">Merchandise</button>
+                <button class="category-tab" data-category="resources">Resources</button>
+                <button class="category-tab" data-category="apparel">Apparel</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="store-products">
+        <div class="container">
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Downloads -->
+    <section class="music-downloads">
+        <div class="container">
+            <div class="section-header">
+                <h2>Digital Music Downloads</h2>
+                <p>Download our music in high-quality formats</p>
+            </div>
+            
+            <div class="downloads-grid">
+                <div class="download-card">
+                    <div class="download-icon">
+                        <i class="fas fa-compact-disc"></i>
+                    </div>
+                    <h3>Complete Album</h3>
+                    <p>All 12 songs in lossless quality</p>
+                    <div class="product-price">$9.99</div>
+                    <div class="download-format">
+                        <button class="format-btn" data-format="mp3">MP3</button>
+                        <button class="format-btn" data-format="flac">FLAC</button>
+                        <button class="format-btn" data-format="wav">WAV</button>
+                    </div>
+                    <button class="add-to-cart" data-product-id="album">Add to Cart</button>
+                </div>
+                
+                <div class="download-card">
+                    <div class="download-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Individual Songs</h3>
+                    <p>Purchase your favorite tracks individually</p>
+                    <div class="product-price">$0.99 each</div>
+                    <a href="repertoire.html" class="btn btn-outline">Browse Songs</a>
+                </div>
+                
+                <div class="download-card">
+                    <div class="download-icon">
+                        <i class="fas fa-sheet-music"></i>
+                    </div>
+                    <h3>Sheet Music</h3>
+                    <p>Printable scores for all instruments</p>
+                    <div class="product-price">$4.99 per song</div>
+                    <button class="add-to-cart" data-product-id="sheets">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shipping Info -->
+    <section class="shipping-info">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-item">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h4>Free Shipping</h4>
+                    <p>On orders over $50</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-undo"></i>
+                    <h4>30-Day Returns</h4>
+                    <p>Easy return policy</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Secure Payment</h4>
+                    <p>100% secure checkout</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-headset"></i>
+                    <h4>Support</h4>
+                    <p>Dedicated customer service</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-dove"></i>
+                    <h3>Essence<span>ofHope</span></h3>
+                </div>
+                <p>Uplifting souls through harmonious worship since 2015. Where faith meets melody.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-spotify"></i></a>
+                    <a href="#"><i class="fab fa-apple-music"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="repertoire.html">Music Library</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Our Music</h4>
+                <ul>
+                    <li><a href="repertoire.html#gospel">Gospel Songs</a></li>
+                    <li><a href="repertoire.html#traditional">Traditional Hymns</a></li>
+                    <li><a href="repertoire.html#spiritual">Spirituals</a></li>
+                    <li><a href="lyrics.html">Song Lyrics</a></li>
+                    <li><a href="#">Worship Resources</a></li>
+                    <li><a href="#">Sheet Music</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Faith Avenue, Hope City</p>
+                    <p><i class="fas fa-phone"></i> +265 888 123 456</p>
+                    <p><i class="fas fa-envelope"></i> contact@essenceofhope.com</p>
+                    <p><i class="fas fa-clock"></i> Available for worship services</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> Essence of Hope. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Copyright</a>
+                <a href="contact.html#booking">Booking Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="scripts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Product data
+            const products = [
+                {
+                    id: 1,
+                    name: "Essence of Hope T-Shirt",
+                    category: "apparel",
+                    price: 24.99,
+                    image: "assets/images/store/tshirt-1.jpg",
+                    description: "100% cotton official group t-shirt",
+                    badge: "Bestseller"
+                },
+                {
+                    id: 2,
+                    name: "Worship CD",
+                    category: "music",
+                    price: 14.99,
+                    image: "assets/images/store/cd-1.jpg",
+                    description: "Physical CD with all 12 tracks",
+                    badge: "New"
+                },
+                {
+                    id: 3,
+                    name: "Logo Hoodie",
+                    category: "apparel",
+                    price: 39.99,
+                    image: "assets/images/store/hoodie-1.jpg",
+                    description: "Comfortable cotton hoodie with logo",
+                    badge: null
+                },
+                {
+                    id: 4,
+                    name: "Worship Journal",
+                    category: "resources",
+                    price: 12.99,
+                    image: "assets/images/store/journal-1.jpg",
+                    description: "Inspirational journal with lyrics",
+                    badge: null
+                },
+                {
+                    id: 5,
+                    name: "Group Poster",
+                    category: "merchandise",
+                    price: 9.99,
+                    image: "assets/images/store/poster-1.jpg",
+                    description: "High-quality print of group photo",
+                    badge: null
+                },
+                {
+                    id: 6,
+                    name: "Worship Cap",
+                    category: "apparel",
+                    price: 19.99,
+                    image: "assets/images/store/cap-1.jpg",
+                    description: "Adjustable baseball cap",
+                    badge: null
+                },
+                {
+                    id: 7,
+                    name: "Songbook",
+                    category: "resources",
+                    price: 17.99,
+                    image: "assets/images/store/songbook-1.jpg",
+                    description: "Complete lyrics and chords",
+                    badge: null
+                },
+                {
+                    id: 8,
+                    name: "Sticker Pack",
+                    category: "merchandise",
+                    price: 4.99,
+                    image: "assets/images/store/stickers-1.jpg",
+                    description: "Set of 6 vinyl stickers",
+                    badge: null
+                }
+            ];
+            
+            // Cart state
+            let cart = JSON.parse(localStorage.getItem('essenceofhope_cart')) || [];
+            
+            // Load products
+            function loadProducts(category = 'all') {
+                const filteredProducts = category === 'all' 
+                    ? products 
+                    : products.filter(p => p.category === category);
+                
+                const grid = document.getElementById('productsGrid');
+                if (!grid) return;
+                
+                grid.innerHTML = filteredProducts.map(product => `
+                    <div class="product-card" data-product-id="${product.id}">
+                        <div class="product-image">
+                            <img src="${product.image}" alt="${product.name}">
+                            ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+                        </div>
+                        <div class="product-content">
+                            <div class="product-category">${product.category.toUpperCase()}</div>
+                            <h3 class="product-title">${product.name}</h3>
+                            <p class="product-description">${product.description}</p>
+                            <div class="product-price">$${product.price.toFixed(2)}</div>
+                            <div class="product-actions">
+                                <button class="add-to-cart" data-product-id="${product.id}">
+                                    <i class="fas fa-cart-plus"></i> Add to Cart
+                                </button>
+                                <button class="wishlist-btn" title="Add to Wishlist">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Add event listeners to add-to-cart buttons
+                document.querySelectorAll('.add-to-cart').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const productId = parseInt(this.dataset.productId);
+                        addToCart(productId);
+                    });
+                });
+                
+                // Add event listeners to wishlist buttons
+                document.querySelectorAll('.wishlist-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        this.innerHTML = this.innerHTML.includes('far') 
+                            ? '<i class="fas fa-heart"></i>' 
+                            : '<i class="far fa-heart"></i>';
+                    });
+                });
+            }
+            
+            // Add to cart
+            function addToCart(productId) {
+                const product = products.find(p => p.id === productId);
+                if (!product) return;
+                
+                const existingItem = cart.find(item => item.id === productId);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        image: product.image,
+                        quantity: 1
+                    });
+                }
+                
+                updateCart();
+                showNotification(`${product.name} added to cart!`);
+            }
+            
+            // Update cart display
+            function updateCart() {
+                // Save to localStorage
+                localStorage.setItem('essenceofhope_cart', JSON.stringify(cart));
+                
+                // Update cart count
+                const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+                document.getElementById('cartCount').textContent = cartCount;
+                
+                // Update cart sidebar
+                updateCartSidebar();
+            }
+            
+            // Update cart sidebar
+            function updateCartSidebar() {
+                const cartItems = document.getElementById('cartItems');
+                const cartTotal = document.getElementById('cartTotal');
+                
+                if (!cartItems || !cartTotal) return;
+                
+                if (cart.length === 0) {
+                    cartItems.innerHTML = '<p>Your cart is empty</p>';
+                    cartTotal.textContent = '$0.00';
+                    return;
+                }
+                
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn minus" data-product-id="${item.id}">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn plus" data-product-id="${item.id}">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartTotal.textContent = `$${total.toFixed(2)}`;
+                
+                // Add event listeners to quantity buttons
+                document.querySelectorAll('.quantity-btn.minus').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const productId = parseInt(this.dataset.productId);
+                        updateQuantity(productId, -1);
+                    });
+                });
+                
+                document.querySelectorAll('.quantity-btn.plus').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const productId = parseInt(this.dataset.productId);
+                        updateQuantity(productId, 1);
+                    });
+                });
+            }
+            
+            // Update item quantity
+            function updateQuantity(productId, change) {
+                const item = cart.find(item => item.id === productId);
+                if (!item) return;
+                
+                item.quantity += change;
+                
+                if (item.quantity <= 0) {
+                    cart = cart.filter(item => item.id !== productId);
+                }
+                
+                updateCart();
+            }
+            
+            // Show notification
+            function showNotification(message) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = 'notification';
+                notification.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    <span>${message}</span>
+                `;
+                
+                // Add styles
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 20px;
+                    background: var(--primary);
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 10px;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    z-index: 1002;
+                    animation: slideIn 0.3s ease;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+                
+                // Add animation keyframes
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            // Category tabs
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Update active tab
+                    document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Load products for category
+                    const category = this.dataset.category;
+                    loadProducts(category);
+                });
+            });
+            
+            // Cart toggle
+            const cartToggle = document.getElementById('cartToggle');
+            const cartSidebar = document.getElementById('cartSidebar');
+            const cartClose = document.getElementById('cartClose');
+            const continueShopping = document.getElementById('continueShopping');
+            
+            if (cartToggle) {
+                cartToggle.addEventListener('click', () => {
+                    cartSidebar.classList.add('active');
+                    updateCartSidebar();
+                });
+            }
+            
+            if (cartClose) {
+                cartClose.addEventListener('click', () => {
+                    cartSidebar.classList.remove('active');
+                });
+            }
+            
+            if (continueShopping) {
+                continueShopping.addEventListener('click', () => {
+                    cartSidebar.classList.remove('active');
+                });
+            }
+            
+            // Checkout button
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', () => {
+                    if (cart.length === 0) {
+                        alert('Your cart is empty!');
+                        return;
+                    }
+                    
+                    alert('In a real implementation, this would redirect to a checkout page.\n\nTotal: ' + 
+                          cart.reduce((sum, item) => sum + (item.price * item.quantity), 0).toFixed(2));
+                });
+            }
+            
+            // Format buttons for downloads
+            document.querySelectorAll('.format-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const format = this.dataset.format;
+                    alert(`Selected format: ${format.toUpperCase()}`);
+                });
+            });
+            
+            // Initialize
+            loadProducts();
+            updateCart();
+        });
+    </script>
+</body>
+</html>

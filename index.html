@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Essence of Hope - Professional gospel singing group bringing inspirational music to uplift souls">
+    <meta name="keywords" content="Essence of Hope, gospel music, singing group, inspirational music, choir, harmony">
+    <title>Essence of Hope | Inspirational Gospel Singing Group</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                    <i class="fas fa-microphone-alt"></i>
+                    <h1>Essence<span>ofHope</span></h1>
+
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-users"></i> About</a></li>
+                <li class="dropdown">
+                    <a href="repertoire.html"><i class="fas fa-music"></i> Music <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="repertoire.html">All Songs</a>
+                        <a href="repertoire.html#gospel">Gospel Songs</a>
+                        <a href="repertoire.html#traditional">Traditional</a>
+                        <a href="repertoire.html#spiritual">Spirituals</a>
+                        <a href="lyrics.html">Lyrics</a>
+                    </div>
+                </li>
+                <li><a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                <li><a href="gallery.html"><i class="fas fa-photo-video"></i> Gallery</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Overlay -->
+        <div class="search-overlay" id="searchOverlay">
+            <div class="search-container">
+                <input type="text" placeholder="Search songs, events, members..." class="search-input" id="searchInput">
+                <button class="search-close" id="searchClose"><i class="fas fa-times"></i></button>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-background">
+            <div class="background-overlay"></div>
+            <div class="floating-notes">
+                <div class="note">♪</div>
+                <div class="note">♫</div>
+                <div class="note">♪</div>
+                <div class="note">♫</div>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h2 class="tagline">Bringing <span class="highlight">Hope</span> to the Dying<span class="highlight">World</span></h2>
+                <p class="subtitle">An inspirational gospel singing group uplifting souls through powerful harmonies and heartfelt worship</p>
+                
+                <div class="hero-actions">
+                    <a href="repertoire.html" class="btn btn-primary">
+                        <i class="fas fa-play-circle"></i> Listen Now
+                    </a>
+                    <a href="events.html" class="btn btn-secondary">
+                        <i class="fas fa-calendar-check"></i> Book Us
+                    </a>
+                    <a href="#featured" class="btn btn-outline scroll-to">
+                        <i class="fas fa-arrow-down"></i> Explore
+                    </a>
+                </div>
+            </div>
+
+            <!-- Featured Audio Player -->
+            <div class="featured-player">
+                <div class="player-header">
+                    <h4><i class="fas fa-fire"></i> Featured Song</h4>
+                </div>
+                <div class="player-body">
+                    <div class="album-art">
+                        <img src="assets/images/album-cover.jpg" alt="Essence of Hope Album Cover">
+                        <div class="play-overlay">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="track-info">
+                        <h5>King Jesus</h5>
+                        <p class="genre">Gospel Worship</p>
+                        <div class="audio-controls">
+                            <button class="control-btn prev"><i class="fas fa-step-backward"></i></button>
+                            <button class="control-btn play-pause"><i class="fas fa-play"></i></button>
+                            <button class="control-btn next"><i class="fas fa-step-forward"></i></button>
+                            <div class="volume-control">
+                                <i class="fas fa-volume-up"></i>
+                                <input type="range" class="volume-slider" min="0" max="100" value="80">
+                            </div>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <div class="time-display">
+                                <span class="current-time">0:00</span>
+                                <span class="duration">3:45</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <audio id="featured-audio" src="assets/audios/essence of hope audios/King-Jesus.mp3"></audio>
+            </div>
+        </div>
+
+        <!-- Social Links -->
+        <div class="hero-social">
+            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <p>Scroll to explore</p>
+        </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stat-item">
+                <i class="fas fa-music"></i>
+                <div class="stat-content">
+                    <h3 data-count="12">0</h3>
+                    <p>Songs in Repertoire</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-microphone-alt"></i>
+                <div class="stat-content">
+                    <h3 data-count="28">0</h3>
+                    <p>Talented Members</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-church"></i>
+                <div class="stat-content">
+                    <h3 data-count="50">0</h3>
+                    <p> Services</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-globe-africa"></i>
+                <div class="stat-content">
+                    <h3 data-count="2">0</h3>
+                    <p>Languages Sung</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Music -->
+    <section class="featured-music" id="featured">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Music Collection</h2>
+                <p>Experience the spiritual journey through our songs</p>
+                <a href="repertoire.html" class="view-all">View All Songs <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="music-grid" id="musicGrid">
+                <!-- Music cards loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="upcoming-events">
+        <div class="container">
+            <div class="section-header">
+                <h2>Upcoming </h2>
+                <p>Join us in praise and worship</p>
+                <a href="events.html" class="view-all">Full Calendar <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="events-slider swiper">
+                <div class="swiper-wrapper">
+                    <!-- Events loaded by JavaScript -->
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Member Spotlight -->
+    <section class="member-spotlight">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet The Voices</h2>
+                <p>The faithful hearts behind the harmony</p>
+                <a href="about.html" class="view-all">Meet Everyone <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="members-grid" id="membersGrid">
+                <!-- Members loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h2>Stay in the Spirit</h2>
+                    <p>Subscribe for updates on new worship songs, events, and spiritual insights</p>
+                </div>
+                <form class="newsletter-form" id="newsletterForm">
+                    <div class="form-group">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn btn-primary">
+                            Subscribe <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <p class="privacy-note">We respect your privacy. Unsubscribe at any time.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-microphone-alt"></i>
+                    <h3>Essence<span>ofHope</span></h3>
+                </div>
+                <p>Bringing Hope To The Dying World</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-spotify"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="repertoire.html">Music Library</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Our Music</h4>
+                <ul>
+                    <li><a href="repertoire.html#gospel">Gospel Songs</a></li>
+                    <li><a href="repertoire.html#traditional">Traditional Hymns</a></li>
+                    <li><a href="repertoire.html#spiritual">Spirituals</a></li>
+                    <li><a href="lyrics.html">Song Lyrics</a></li>
+                    <li><a href="#">Sheet Music</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Likuni,Lilongwe, Malawi</p>
+                    <p><i class="fas fa-phone"></i> +265 999 22 77 48</p>
+                    <p><i class="fas fa-envelope"></i> contact@essenceofhope.com</p>
+                    <p><i class="fas fa-clock"></i> Available for worship services</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> Essence of Hope. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Copyright</a>
+                <a href="contact.html#booking">Booking Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Audio Player Modal -->
+    <div class="audio-modal" id="audioModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-player" id="modalPlayer">
+                <!-- Full player loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="scripts.js"></script>
+</body>
+</html>

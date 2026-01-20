@@ -1,0 +1,25 @@
+{
+  "site": {
+    "name": "Essence of Hope",
+    "description": "Inspirational gospel singing group",
+    "url": "https://essenceofhope.com",
+    "email": "contact@essenceofhope.com",
+    "phone": "+265 888 123 456"
+  },
+  "social": {
+    "youtube": "https://youtube.com/essenceofhope",
+    "spotify": "https://spotify.com/artist/essenceofhope",
+    "appleMusic": "https://music.apple.com/artist/essence-of-hope",
+    "instagram": "https://instagram.com/essenceofhope",
+    "facebook": "https://facebook.com/essenceofhope"
+  },
+  "features": {
+    "audioPlayer": true,
+    "eventsCalendar": true,
+    "memberProfiles": true,
+    "photoGallery": true,
+    "newsletter": true,
+    "darkMode": true,
+    "search": true
+  }
+}
